@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exact Element Hider</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="domain" id="domainText">Domain: -</div>
+
+    <div class="label-row">
+      <label for="selector">Selector</label>
+      <div class="hint-wrap" tabindex="0" aria-label="Selector examples">
+        <span class="hint-icon">?</span>
+        <div class="hint-box" role="tooltip">
+          <div class="hint-title">querySelector examples</div>
+          <ul>
+            <li><code>#foo .bar</code><span>.bar inside the element with id foo</span></li>
+            <li><code>#foo &gt; div:last-of-type</code><span>last direct child div under the element with id foo</span></li>
+            <li><code>.modal-backdrop</code><span>first element with class modal-backdrop</span></li>
+            <li><code>[data-testid="newsletter-popup"]</code><span>element with a specific data attribute value</span></li>
+            <li><code>body &gt; div[role="dialog"]</code><span>dialog div directly under body</span></li>
+          </ul>
+          <div class="hint-note">Native <code>querySelector(...)</code> syntax only.</div>
+        </div>
+      </div>
+    </div>
+
+    <input id="selector" type="text" autocomplete="off" placeholder="#foo .bar">
+
+    <button id="saveBtn" type="button">Save</button>
+
+    <div id="status" class="status" aria-live="polite"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
